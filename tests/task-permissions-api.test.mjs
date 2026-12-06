@@ -92,7 +92,8 @@ test('task permissions, private subtasks, logs, submissions and archive',async()
  assert.equal((await api('/api/subtasks','PATCH',{id:sub.data.id,action:'status',status:'已完成'},'u2')).status,200);assert.equal((await api('/api/state','GET',null,'u2')).data.tasks.find(t=>t.id===id).status,'待处理');
  assert.equal((await api('/api/subtasks','PATCH',{id:sub.data.id,action:'status',status:'待处理'},'u2')).status,200);
  const started=await api('/api/tasks/action','POST',{id,version:1,action:'start'},'u2');assert.equal(started.status,200);assert.equal(started.data.status,'进行中');assert.ok(started.data.startedAt);
- assert.equal((await api('/api/tasks/action','POST',{id,version:2,action:'submit',note:'Done',artifacts:['https://example.com/result'],logIds:[]},'u2')).status,400);
+ const folderArtifact=new FormData();folderArtifact.append('file',new Blob(['folder deliverable'],{type:'text/plain'}),'deliverable.txt');folderArtifact.append('taskId',id);folderArtifact.append('taskArtifact','yes');folderArtifact.append('relativePath','成果资料/最终版/deliverable.txt');const folderUpload=await fetch(base+'/api/files',{method:'POST',headers:{cookie:cookies.u2,'X-Project-Id':'p1'},body:folderArtifact});assert.equal(folderUpload.status,201);const uploadedArtifact=await folderUpload.json();assert.equal(uploadedArtifact.relativePath,'成果资料/最终版/deliverable.txt');
+ assert.equal((await api('/api/tasks/action','POST',{id,version:2,action:'submit',note:'',artifacts:['https://example.com/result'],logIds:[]},'u2')).status,400);
  const log=await api('/api/logs','POST',{title:'Progress',logType:'任务日志',text:'Implemented',date:today(),taskIds:[id]},'u2');assert.equal(log.status,201);assert.ok(log.data.publishedAt);assert.equal(log.data.updatedAt,log.data.publishedAt);assert.deepEqual(log.data.taskIds,[id]);
  assert.equal((await api('/api/state','GET',null,'u2')).data.tasks.find(t=>t.id===id).status,'进行中');
  const exportResponse=await fetch(base+`/api/export?kind=log&id=${log.data.id}&format=docx`,{headers:{cookie:cookies.u2,'X-Project-Id':'p1'}});
@@ -115,7 +116,7 @@ test('task permissions, private subtasks, logs, submissions and archive',async()
  assert.equal((await api('/api/tasks/action','POST',{id,version:4,action:'submit',note:'Duplicate',artifacts:['https://example.com/result-v2'],logIds:[log.data.id]},'u2')).status,409);
  assert.equal((await api('/api/tasks/action','POST',{id,version:5,action:'return',reason:'未覆盖异常场景'},'u1')).status,400);
  const returned=await api('/api/tasks/action','POST',{id,version:5,action:'return',reason:'边界条件不足',revisionRequest:'补充异常输入与恢复路径的验证记录'},'u1');assert.equal(returned.status,200);assert.equal(returned.data.status,'进行中');assert.equal(returned.data.acceptanceHistory[0].revisionRequest,'补充异常输入与恢复路径的验证记录');
- const resubmittedAfterReturn=await api('/api/tasks/action','POST',{id,version:6,action:'submit',note:'Added verification',artifacts:['https://example.com/result-v3'],logIds:[log.data.id]},'u2');assert.equal(resubmittedAfterReturn.status,200);assert.equal(resubmittedAfterReturn.data.submissions.length,3);
+ const resubmittedAfterReturn=await api('/api/tasks/action','POST',{id,version:6,action:'submit',note:'Added verification',logIds:[]},'u2');assert.equal(resubmittedAfterReturn.status,200);assert.equal(resubmittedAfterReturn.data.submissions.length,3);assert.equal(resubmittedAfterReturn.data.submissions[0].logVersions.length,0);assert.ok(resubmittedAfterReturn.data.submissions[0].artifacts.some(item=>item.relativePath==='成果资料/最终版/deliverable.txt'));
  const accepted=await api('/api/tasks/action','POST',{id,version:7,action:'accept',reason:'验收通过'},'u1');assert.equal(accepted.status,200);
  assert.equal((await api('/api/tasks/action','POST',{id,version:7,action:'accept',reason:'重复验收'},'u1')).status,409);
  assert.equal((await api('/api/tasks/action','POST',{id,version:8,action:'reopen',reason:'发现新的修改需求'},'u1')).status,200);
@@ -276,4 +277,17 @@ test('removed project member loses access to their private subtasks',async()=>{
  assert.ok((await api('/api/state','GET',null,'u2','p2')).status>=400);
  assert.ok((await api('/api/subtasks','PATCH',{id:sub.id,action:'status',status:'已完成'},'u2','p2')).status>=400);
  assert.equal((await api('/api/state','GET',null,'u3','p2')).data.personalSubtasks.length,0);
+});
+
+test('group members receive only their own task records and cannot inspect another member personal history',async()=>{
+ const own=await api('/api/tasks','POST',{...taskData('u1'),title:'Member own task',dueAt:new Date(Date.now()+3*86400000).toISOString().slice(0,16)},'u3','p2');assert.equal(own.status,201);
+ const peer=await api('/api/tasks','POST',{...taskData('u3'),title:'Leader task' ,dueAt:new Date(Date.now()+4*86400000).toISOString().slice(0,16)},'u3','p2');assert.equal(peer.status,201,JSON.stringify(peer.data));
+ const memberState=(await api('/api/state','GET',null,'u1','p2')).data;
+ assert.ok(memberState.tasks.every(item=>item.ownerId==='u1'));assert.ok(!memberState.tasks.some(item=>item.id===peer.data.id));
+ assert.ok(memberState.people.every(person=>!Object.hasOwn(person,'account')),'member directory must not expose login account identifiers');
+ const leaderState=(await api('/api/state','GET',null,'u3','p2')).data;
+ assert.ok(leaderState.tasks.some(item=>item.id===own.data.id));
+ assert.ok(leaderState.tasks.some(item=>item.id===peer.data.id));
+ assert.equal((await api('/api/personal-history?personId=u3','GET',null,'u1','p2')).status,403);
+ assert.equal((await api('/api/personal-history?personId=u1','GET',null,'u1','p2')).status,200);
 });

@@ -76,7 +76,8 @@
         "archivedAt": null,
         "demo": true,
         "demoLabel": "演示数据",
-        "demoDataVersion": 2
+        "demoDataVersion": 2,
+        "leaderId": "u-1"
       },
       "people": [
         {
@@ -89,28 +90,28 @@
         {
           "id": "u-2",
           "name": "李娜",
-          "role": "成员",
+          "role": "组员",
           "joined": "2026-10-13",
           "color": "peach"
         },
         {
           "id": "u-3",
           "name": "刘洋",
-          "role": "成员",
+          "role": "组员",
           "joined": "2026-10-14",
           "color": "mint"
         },
         {
           "id": "u-4",
           "name": "赵敏",
-          "role": "成员",
+          "role": "组员",
           "joined": "2026-10-16",
           "color": "blue"
         },
         {
           "id": "595f36b6-a855-4079-982a-462c3e5136d1",
           "name": "英国短毛猫",
-          "role": "成员",
+          "role": "组员",
           "joined": "2026-11-03"
         }
       ],
@@ -1075,6 +1076,264 @@
       ],
       "events": [
         {
+          "id": "2dbe1b91-e194-4346-a957-a074e37753bb",
+          "kind": "任务",
+          "action": "task-cancel",
+          "title": "任务cancel",
+          "detail": "20261206-001 · 111111",
+          "taskId": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+          "actorId": "u-1",
+          "at": "2026-12-06T06:59:49.152Z",
+          "before": {
+            "title": "111111",
+            "description": "1111111",
+            "descriptionHtml": "1111111<p></p>",
+            "acceptance": "1111111",
+            "priority": "P1",
+            "dueAt": "2026-12-20T06:20:00.000Z",
+            "status": "进行中",
+            "ownerId": "u-1",
+            "owner": "张伟"
+          },
+          "after": {
+            "title": "111111",
+            "description": "1111111",
+            "acceptance": "1111111",
+            "priority": "P1",
+            "dueAt": "2026-12-20T06:20:00.000Z",
+            "status": "已取消",
+            "ownerId": "u-1"
+          },
+          "affectedMemberIds": [
+            "u-1"
+          ],
+          "projectId": "p-1",
+          "date": "2026-12-06",
+          "operator": {
+            "id": "u-1",
+            "name": "张伟"
+          },
+          "summary": "20261206-001 · 111111",
+          "source": {
+            "type": "task",
+            "id": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+            "projectId": "p-1"
+          },
+          "sourceName": "111111"
+        },
+        {
+          "id": "31ac4db2-ea4d-4a75-a6cb-5e2e780da8c8",
+          "kind": "任务",
+          "action": "task-cancel",
+          "title": "任务cancel",
+          "detail": "20261206-002 · 2222",
+          "taskId": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+          "actorId": "u-1",
+          "at": "2026-12-06T06:59:40.837Z",
+          "before": {
+            "title": "2222",
+            "description": "222222",
+            "descriptionHtml": "222222<p></p>",
+            "acceptance": "222222",
+            "priority": "P1",
+            "dueAt": "2027-01-03T10:48:00.000Z",
+            "status": "进行中",
+            "ownerId": "u-1",
+            "owner": "张伟"
+          },
+          "after": {
+            "title": "2222",
+            "description": "222222",
+            "acceptance": "222222",
+            "priority": "P1",
+            "dueAt": "2027-01-03T10:48:00.000Z",
+            "status": "已取消",
+            "ownerId": "u-1"
+          },
+          "affectedMemberIds": [
+            "u-1"
+          ],
+          "projectId": "p-1",
+          "date": "2026-12-06",
+          "operator": {
+            "id": "u-1",
+            "name": "张伟"
+          },
+          "summary": "20261206-002 · 2222",
+          "source": {
+            "type": "task",
+            "id": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+            "projectId": "p-1"
+          },
+          "sourceName": "2222"
+        },
+        {
+          "id": "1bc495a5-d755-4cd9-8950-2eb27af52655",
+          "kind": "任务",
+          "action": "task-start",
+          "title": "任务开始执行",
+          "detail": "20261206-002 · 2222",
+          "taskId": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+          "actorId": "u-1",
+          "at": "2026-12-06T06:48:12.306Z",
+          "before": {
+            "title": "2222",
+            "description": "222222",
+            "descriptionHtml": "222222<p></p>",
+            "acceptance": "222222",
+            "priority": "P1",
+            "dueAt": "2027-01-03T10:48:00.000Z",
+            "status": "待处理",
+            "ownerId": "u-1",
+            "owner": "张伟"
+          },
+          "after": {
+            "title": "2222",
+            "description": "222222",
+            "acceptance": "222222",
+            "priority": "P1",
+            "dueAt": "2027-01-03T10:48:00.000Z",
+            "status": "进行中",
+            "ownerId": "u-1"
+          },
+          "affectedMemberIds": [
+            "u-1"
+          ],
+          "projectId": "p-1",
+          "date": "2026-12-06",
+          "operator": {
+            "id": "u-1",
+            "name": "张伟"
+          },
+          "summary": "20261206-002 · 2222",
+          "source": {
+            "type": "task",
+            "id": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+            "projectId": "p-1"
+          },
+          "sourceName": "2222"
+        },
+        {
+          "id": "f8cb2d8c-2a64-4dff-9189-1601c9ecb620",
+          "kind": "任务",
+          "action": "task-created",
+          "title": "创建并分配了主任务",
+          "detail": "张伟 · 20261206-002 · 2222",
+          "taskId": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+          "actorId": "u-1",
+          "at": "2026-12-06T06:48:07.677Z",
+          "before": null,
+          "after": {
+            "title": "2222",
+            "description": "222222",
+            "acceptance": "222222",
+            "priority": "P1",
+            "dueAt": "2027-01-03T10:48:00.000Z",
+            "status": "待处理",
+            "ownerId": "u-1",
+            "owner": "张伟"
+          },
+          "affectedMemberIds": [
+            "u-1"
+          ],
+          "projectId": "p-1",
+          "date": "2026-12-06",
+          "operator": {
+            "id": "u-1",
+            "name": "张伟"
+          },
+          "summary": "张伟 · 20261206-002 · 2222",
+          "source": {
+            "type": "task",
+            "id": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+            "projectId": "p-1"
+          },
+          "sourceName": "2222"
+        },
+        {
+          "id": "ac5d8bee-dd9f-4341-9089-c79d5c56ea1f",
+          "kind": "任务",
+          "action": "task-start",
+          "title": "任务开始执行",
+          "detail": "20261206-001 · 111111",
+          "taskId": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+          "actorId": "u-1",
+          "at": "2026-12-06T06:23:18.727Z",
+          "before": {
+            "title": "111111",
+            "description": "1111111",
+            "descriptionHtml": "1111111<p></p>",
+            "acceptance": "1111111",
+            "priority": "P1",
+            "dueAt": "2026-12-20T06:20:00.000Z",
+            "status": "待处理",
+            "ownerId": "u-1",
+            "owner": "张伟"
+          },
+          "after": {
+            "title": "111111",
+            "description": "1111111",
+            "acceptance": "1111111",
+            "priority": "P1",
+            "dueAt": "2026-12-20T06:20:00.000Z",
+            "status": "进行中",
+            "ownerId": "u-1"
+          },
+          "affectedMemberIds": [
+            "u-1"
+          ],
+          "projectId": "p-1",
+          "date": "2026-12-06",
+          "operator": {
+            "id": "u-1",
+            "name": "张伟"
+          },
+          "summary": "20261206-001 · 111111",
+          "source": {
+            "type": "task",
+            "id": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+            "projectId": "p-1"
+          },
+          "sourceName": "111111"
+        },
+        {
+          "id": "c29762ec-3322-4d1d-910c-003fbb7bb566",
+          "kind": "任务",
+          "action": "task-created",
+          "title": "创建并分配了主任务",
+          "detail": "张伟 · 20261206-001 · 111111",
+          "taskId": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+          "actorId": "u-1",
+          "at": "2026-12-06T06:20:53.335Z",
+          "before": null,
+          "after": {
+            "title": "111111",
+            "description": "1111111",
+            "acceptance": "1111111",
+            "priority": "P1",
+            "dueAt": "2026-12-20T06:20:00.000Z",
+            "status": "待处理",
+            "ownerId": "u-1",
+            "owner": "张伟"
+          },
+          "affectedMemberIds": [
+            "u-1"
+          ],
+          "projectId": "p-1",
+          "date": "2026-12-06",
+          "operator": {
+            "id": "u-1",
+            "name": "张伟"
+          },
+          "summary": "张伟 · 20261206-001 · 111111",
+          "source": {
+            "type": "task",
+            "id": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+            "projectId": "p-1"
+          },
+          "sourceName": "111111"
+        },
+        {
           "id": "a1805563-2eae-4a67-9209-2cac96c8f456",
           "kind": "AI资料分析",
           "title": "分析了项目资料「_cgi-bin_mmwebwx-bin_webwxgetmsgimg__&MsgID=2827354823235922391&skey=@crypt_28243626_9e35c546b725f7c0a5b8acfdbb5b3af6&mmweb_appid=wx_webfilehelper.jpg」",
@@ -1872,7 +2131,853 @@
           "ext": ".md",
           "storage": "75cf083d-09a0-4336-9029-b9e81d2ac5a6.md"
         }
-      ]
+      ],
+      "tasks": [
+        {
+          "id": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+          "number": "20261206-002",
+          "projectId": "p-1",
+          "title": "2222",
+          "description": "222222",
+          "descriptionHtml": "222222<p></p>",
+          "acceptance": "222222",
+          "ownerId": "u-1",
+          "owner": "张伟",
+          "priority": "P1",
+          "due": "2027-01-03",
+          "dueAt": "2027-01-03T10:48:00.000Z",
+          "status": "已取消",
+          "version": 3,
+          "createdById": "u-1",
+          "createdBy": "张伟",
+          "createdAt": "2026-12-06T06:48:07.677Z",
+          "startedAt": "2026-12-06T06:48:12.306Z",
+          "submissions": [],
+          "history": [
+            {
+              "id": "c99c29b4-8a72-4b2d-ba5f-092e96468099",
+              "action": "cancel",
+              "byId": "u-1",
+              "by": "张伟",
+              "at": "2026-12-06T06:59:40.837Z",
+              "reason": "11111",
+              "before": "进行中",
+              "after": "已取消",
+              "beforeOwnerId": "u-1",
+              "afterOwnerId": "u-1",
+              "beforeValues": {
+                "title": "2222",
+                "description": "222222",
+                "descriptionHtml": "222222<p></p>",
+                "acceptance": "222222",
+                "priority": "P1",
+                "dueAt": "2027-01-03T10:48:00.000Z",
+                "status": "进行中",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              },
+              "afterValues": {
+                "title": "2222",
+                "description": "222222",
+                "descriptionHtml": "222222<p></p>",
+                "acceptance": "222222",
+                "priority": "P1",
+                "dueAt": "2027-01-03T10:48:00.000Z",
+                "status": "已取消",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              }
+            },
+            {
+              "id": "cb4183cd-8414-4995-902e-4003e76d52bd",
+              "action": "start",
+              "byId": "u-1",
+              "by": "张伟",
+              "at": "2026-12-06T06:48:12.306Z",
+              "reason": "负责人开始执行",
+              "before": "待处理",
+              "after": "进行中",
+              "beforeOwnerId": "u-1",
+              "afterOwnerId": "u-1",
+              "beforeValues": {
+                "title": "2222",
+                "description": "222222",
+                "descriptionHtml": "222222<p></p>",
+                "acceptance": "222222",
+                "priority": "P1",
+                "dueAt": "2027-01-03T10:48:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              },
+              "afterValues": {
+                "title": "2222",
+                "description": "222222",
+                "descriptionHtml": "222222<p></p>",
+                "acceptance": "222222",
+                "priority": "P1",
+                "dueAt": "2027-01-03T10:48:00.000Z",
+                "status": "进行中",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              }
+            },
+            {
+              "id": "4dded3bc-036d-4c4d-9135-a75975fe2861",
+              "action": "create",
+              "byId": "u-1",
+              "by": "张伟",
+              "at": "2026-12-06T06:48:07.677Z",
+              "reason": "组长创建并分配主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-1",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "2222",
+                "description": "222222",
+                "descriptionHtml": "222222<p></p>",
+                "acceptance": "222222",
+                "priority": "P1",
+                "dueAt": "2027-01-03T10:48:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              }
+            }
+          ],
+          "updatedAt": "2026-12-06T06:59:40.837Z"
+        },
+        {
+          "id": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+          "number": "20261206-001",
+          "projectId": "p-1",
+          "title": "111111",
+          "description": "1111111",
+          "descriptionHtml": "1111111<p></p>",
+          "acceptance": "1111111",
+          "ownerId": "u-1",
+          "owner": "张伟",
+          "priority": "P1",
+          "due": "2026-12-20",
+          "dueAt": "2026-12-20T06:20:00.000Z",
+          "status": "已取消",
+          "version": 3,
+          "createdById": "u-1",
+          "createdBy": "张伟",
+          "createdAt": "2026-12-06T06:20:53.335Z",
+          "startedAt": "2026-12-06T06:23:18.727Z",
+          "submissions": [],
+          "history": [
+            {
+              "id": "ca44d64b-9d19-4cbf-8cff-073dd9bcc7fd",
+              "action": "cancel",
+              "byId": "u-1",
+              "by": "张伟",
+              "at": "2026-12-06T06:59:49.152Z",
+              "reason": "11111",
+              "before": "进行中",
+              "after": "已取消",
+              "beforeOwnerId": "u-1",
+              "afterOwnerId": "u-1",
+              "beforeValues": {
+                "title": "111111",
+                "description": "1111111",
+                "descriptionHtml": "1111111<p></p>",
+                "acceptance": "1111111",
+                "priority": "P1",
+                "dueAt": "2026-12-20T06:20:00.000Z",
+                "status": "进行中",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              },
+              "afterValues": {
+                "title": "111111",
+                "description": "1111111",
+                "descriptionHtml": "1111111<p></p>",
+                "acceptance": "1111111",
+                "priority": "P1",
+                "dueAt": "2026-12-20T06:20:00.000Z",
+                "status": "已取消",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              }
+            },
+            {
+              "id": "9fa1e867-efe9-4c59-b01b-1ad1e1c7e024",
+              "action": "start",
+              "byId": "u-1",
+              "by": "张伟",
+              "at": "2026-12-06T06:23:18.727Z",
+              "reason": "负责人开始执行",
+              "before": "待处理",
+              "after": "进行中",
+              "beforeOwnerId": "u-1",
+              "afterOwnerId": "u-1",
+              "beforeValues": {
+                "title": "111111",
+                "description": "1111111",
+                "descriptionHtml": "1111111<p></p>",
+                "acceptance": "1111111",
+                "priority": "P1",
+                "dueAt": "2026-12-20T06:20:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              },
+              "afterValues": {
+                "title": "111111",
+                "description": "1111111",
+                "descriptionHtml": "1111111<p></p>",
+                "acceptance": "1111111",
+                "priority": "P1",
+                "dueAt": "2026-12-20T06:20:00.000Z",
+                "status": "进行中",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              }
+            },
+            {
+              "id": "3065f28f-72e4-4155-a648-f1e7b86a9cf7",
+              "action": "create",
+              "byId": "u-1",
+              "by": "张伟",
+              "at": "2026-12-06T06:20:53.335Z",
+              "reason": "组长创建并分配主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-1",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "111111",
+                "description": "1111111",
+                "descriptionHtml": "1111111<p></p>",
+                "acceptance": "1111111",
+                "priority": "P1",
+                "dueAt": "2026-12-20T06:20:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              }
+            }
+          ],
+          "updatedAt": "2026-12-06T06:59:49.152Z"
+        },
+        {
+          "id": "e37b845d-5f56-4ace-8dd9-4319c5b6bf1f",
+          "legacyAssignmentId": "a-1",
+          "projectId": "p-1",
+          "number": "历史-a-1",
+          "title": "整理第二轮访谈录音与主题编码",
+          "description": "整理第二轮访谈录音与主题编码",
+          "acceptance": "",
+          "ownerId": "u-2",
+          "owner": "李娜",
+          "priority": "P1",
+          "due": "2026-11-06",
+          "dueAt": "2026-11-06T15:59:00.000Z",
+          "status": "待处理",
+          "version": 2,
+          "createdById": "u-3",
+          "createdBy": "刘洋",
+          "createdAt": null,
+          "legacyMeetingTitle": "第三轮居民访谈复盘",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "e446b2e6-7948-4098-9d9e-7819274414f3",
+              "action": "legacy-import",
+              "at": null,
+              "byId": "u-3",
+              "by": "刘洋",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-2",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "整理第二轮访谈录音与主题编码",
+                "description": "整理第二轮访谈录音与主题编码",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-06T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-2",
+                "owner": "李娜"
+              }
+            },
+            {
+              "id": "e51e85d1-7ead-4307-892f-9cfdc0eff4f7",
+              "action": "legacy-change",
+              "at": "2026-10-31T16:40:00+08:00",
+              "byId": "u-1",
+              "by": "张伟",
+              "reason": "",
+              "before": {
+                "content": "整理第二轮访谈录音与主题编码",
+                "owner": "赵敏",
+                "ownerId": "u-4",
+                "due": "2026-11-06"
+              },
+              "after": {
+                "content": "整理第二轮访谈录音与主题编码",
+                "owner": "李娜",
+                "ownerId": "u-2",
+                "due": "2026-11-06"
+              },
+              "beforeOwnerId": "u-4",
+              "afterOwnerId": "u-2",
+              "beforeValues": {
+                "title": "整理第二轮访谈录音与主题编码",
+                "description": "整理第二轮访谈录音与主题编码",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-06T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-4",
+                "owner": "赵敏"
+              },
+              "afterValues": {
+                "title": "整理第二轮访谈录音与主题编码",
+                "description": "整理第二轮访谈录音与主题编码",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-06T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-2",
+                "owner": "李娜"
+              }
+            }
+          ]
+        },
+        {
+          "id": "11160d69-2e23-4236-a8d9-649392984f1d",
+          "legacyAssignmentId": "a-2",
+          "projectId": "p-1",
+          "number": "历史-a-2",
+          "title": "准备复盘会议的观察记录摘要",
+          "description": "准备复盘会议的观察记录摘要",
+          "acceptance": "",
+          "ownerId": "u-1",
+          "owner": "张伟",
+          "priority": "P1",
+          "due": "2026-11-04",
+          "dueAt": "2026-11-04T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-3",
+          "createdBy": "刘洋",
+          "createdAt": null,
+          "legacyMeetingTitle": "第三轮居民访谈复盘",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "cf174b4d-732b-4da3-9018-23fccd93fdcd",
+              "action": "legacy-import",
+              "at": null,
+              "byId": "u-3",
+              "by": "刘洋",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-1",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "准备复盘会议的观察记录摘要",
+                "description": "准备复盘会议的观察记录摘要",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-04T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              }
+            }
+          ]
+        },
+        {
+          "id": "718d0192-6da1-487c-8002-b536636774e8",
+          "legacyAssignmentId": "a-3",
+          "projectId": "p-1",
+          "number": "历史-a-3",
+          "title": "补充问卷样本分层说明",
+          "description": "补充问卷样本分层说明",
+          "acceptance": "",
+          "ownerId": "u-4",
+          "owner": "赵敏",
+          "priority": "P1",
+          "due": "2026-11-03",
+          "dueAt": "2026-11-03T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-1",
+          "createdBy": "张伟",
+          "createdAt": null,
+          "legacyMeetingTitle": "问卷结构与样本讨论",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "c1d8f778-b5f5-4e23-a266-26b0f419d97a",
+              "action": "legacy-import",
+              "at": null,
+              "byId": "u-1",
+              "by": "张伟",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-4",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "补充问卷样本分层说明",
+                "description": "补充问卷样本分层说明",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-03T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-4",
+                "owner": "赵敏"
+              }
+            }
+          ]
+        },
+        {
+          "id": "87c6a9b5-8580-4e07-bffe-354b0277db6a",
+          "legacyAssignmentId": "a-4",
+          "projectId": "p-1",
+          "number": "历史-a-4",
+          "title": "汇总公共空间观察照片",
+          "description": "汇总公共空间观察照片",
+          "acceptance": "",
+          "ownerId": "u-3",
+          "owner": "刘洋",
+          "priority": "P1",
+          "due": "2026-11-08",
+          "dueAt": "2026-11-08T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-1",
+          "createdBy": "张伟",
+          "createdAt": null,
+          "legacyMeetingTitle": "项目启动与分工",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "675f5d65-849e-461e-89e7-64d4d04cc418",
+              "action": "legacy-import",
+              "at": null,
+              "byId": "u-1",
+              "by": "张伟",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-3",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "汇总公共空间观察照片",
+                "description": "汇总公共空间观察照片",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-08T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-3",
+                "owner": "刘洋"
+              }
+            }
+          ]
+        },
+        {
+          "id": "c580e3a5-fc43-4083-86fc-ae31c0289565",
+          "legacyAssignmentId": "a-demo-5",
+          "projectId": "p-1",
+          "number": "历史-a-demo-5",
+          "title": "复核北侧入口的无障碍通行记录",
+          "description": "复核北侧入口的无障碍通行记录",
+          "acceptance": "",
+          "ownerId": "u-3",
+          "owner": "刘洋",
+          "priority": "P1",
+          "due": "2026-11-09",
+          "dueAt": "2026-11-09T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-2",
+          "createdBy": "李娜",
+          "createdAt": "2026-11-01T10:00:00+08:00",
+          "legacyMeetingTitle": "第二轮现场走访安排",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "0fe85593-16fe-48b3-99cc-f6f4594c6a5d",
+              "action": "legacy-import",
+              "at": "2026-11-01T10:00:00+08:00",
+              "byId": "u-2",
+              "by": "李娜",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-3",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "复核北侧入口的无障碍通行记录",
+                "description": "复核北侧入口的无障碍通行记录",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-09T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-3",
+                "owner": "刘洋"
+              }
+            }
+          ]
+        },
+        {
+          "id": "646ce222-f23a-419d-b45f-657c07f0f381",
+          "legacyAssignmentId": "a-demo-6",
+          "projectId": "p-1",
+          "number": "历史-a-demo-6",
+          "title": "整理活动室开放时段与居民作息对照",
+          "description": "整理活动室开放时段与居民作息对照",
+          "acceptance": "",
+          "ownerId": "u-4",
+          "owner": "赵敏",
+          "priority": "P1",
+          "due": "2026-11-05",
+          "dueAt": "2026-11-05T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-2",
+          "createdBy": "李娜",
+          "createdAt": "2026-10-26T10:20:00+08:00",
+          "legacyMeetingTitle": "走访记录小结",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "8f926556-77b9-4a5e-94a4-fa4f9ceddb4d",
+              "action": "legacy-import",
+              "at": "2026-10-26T10:20:00+08:00",
+              "byId": "u-2",
+              "by": "李娜",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-4",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "整理活动室开放时段与居民作息对照",
+                "description": "整理活动室开放时段与居民作息对照",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-05T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-4",
+                "owner": "赵敏"
+              }
+            }
+          ]
+        },
+        {
+          "id": "14ca0803-ccb5-4556-9b86-2cbce5b26e34",
+          "legacyAssignmentId": "a-demo-7",
+          "projectId": "p-1",
+          "number": "历史-a-demo-7",
+          "title": "汇总夜间照明问题及点位照片编号",
+          "description": "汇总夜间照明问题及点位照片编号",
+          "acceptance": "",
+          "ownerId": "u-1",
+          "owner": "张伟",
+          "priority": "P1",
+          "due": "2026-11-06",
+          "dueAt": "2026-11-06T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-3",
+          "createdBy": "刘洋",
+          "createdAt": "2026-10-28T15:12:00+08:00",
+          "legacyMeetingTitle": "访谈编码复核",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "8c263d43-27c7-4cf6-beb1-ab105a9546b7",
+              "action": "legacy-import",
+              "at": "2026-10-28T15:12:00+08:00",
+              "byId": "u-3",
+              "by": "刘洋",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-1",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "汇总夜间照明问题及点位照片编号",
+                "description": "汇总夜间照明问题及点位照片编号",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-06T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-1",
+                "owner": "张伟"
+              }
+            }
+          ]
+        },
+        {
+          "id": "280c85a1-98b3-48ad-99aa-c93ba577203a",
+          "legacyAssignmentId": "a-demo-8",
+          "projectId": "p-1",
+          "number": "历史-a-demo-8",
+          "title": "联系社区服务站确认第二轮走访时间",
+          "description": "联系社区服务站确认第二轮走访时间",
+          "acceptance": "",
+          "ownerId": "u-2",
+          "owner": "李娜",
+          "priority": "P1",
+          "due": "2026-11-03",
+          "dueAt": "2026-11-03T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-1",
+          "createdBy": "张伟",
+          "createdAt": "2026-11-02T09:20:00+08:00",
+          "legacyMeetingTitle": "第三轮居民访谈复盘",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "eb9f4b48-7083-4c4d-a35d-de3fca1de93d",
+              "action": "legacy-import",
+              "at": "2026-11-02T09:20:00+08:00",
+              "byId": "u-1",
+              "by": "张伟",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-2",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "联系社区服务站确认第二轮走访时间",
+                "description": "联系社区服务站确认第二轮走访时间",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-03T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-2",
+                "owner": "李娜"
+              }
+            }
+          ]
+        },
+        {
+          "id": "4ff66f5f-2d34-4928-90f6-304a67e2c19d",
+          "legacyAssignmentId": "a-demo-9",
+          "projectId": "p-1",
+          "number": "历史-a-demo-9",
+          "title": "根据试填意见修订照明相关问卷题目",
+          "description": "根据试填意见修订照明相关问卷题目",
+          "acceptance": "",
+          "ownerId": "u-2",
+          "owner": "李娜",
+          "priority": "P1",
+          "due": "2026-11-06",
+          "dueAt": "2026-11-06T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-1",
+          "createdBy": "张伟",
+          "createdAt": null,
+          "legacyMeetingTitle": "样本结构与问卷试填复核",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "25dba7f7-8464-462a-99b5-cf1227bd060d",
+              "action": "legacy-import",
+              "at": null,
+              "byId": "u-1",
+              "by": "张伟",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-2",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "根据试填意见修订照明相关问卷题目",
+                "description": "根据试填意见修订照明相关问卷题目",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-06T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-2",
+                "owner": "李娜"
+              }
+            }
+          ]
+        },
+        {
+          "id": "f0c69cc5-24d9-49a5-bc29-d17e8e1e5c5c",
+          "legacyAssignmentId": "a-demo-10",
+          "projectId": "p-1",
+          "number": "历史-a-demo-10",
+          "title": "整理阶段发现并标注对应的访谈与观察材料",
+          "description": "整理阶段发现并标注对应的访谈与观察材料",
+          "acceptance": "",
+          "ownerId": "u-3",
+          "owner": "刘洋",
+          "priority": "P1",
+          "due": "2026-11-10",
+          "dueAt": "2026-11-10T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-4",
+          "createdBy": "赵敏",
+          "createdAt": null,
+          "legacyMeetingTitle": "阶段发现与建议草稿讨论",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "8aac925e-b29d-4ca4-8908-cdf19e6a20dd",
+              "action": "legacy-import",
+              "at": null,
+              "byId": "u-4",
+              "by": "赵敏",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-3",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "整理阶段发现并标注对应的访谈与观察材料",
+                "description": "整理阶段发现并标注对应的访谈与观察材料",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-10T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-3",
+                "owner": "刘洋"
+              }
+            }
+          ]
+        },
+        {
+          "id": "53b82cea-5a0e-4a26-b0eb-49fbdd2e9476",
+          "legacyAssignmentId": "a-demo-11",
+          "projectId": "p-1",
+          "number": "历史-a-demo-11",
+          "title": "与服务站确认走访时段和现场联系人",
+          "description": "与服务站确认走访时段和现场联系人",
+          "acceptance": "",
+          "ownerId": "u-4",
+          "owner": "赵敏",
+          "priority": "P1",
+          "due": "2026-11-12",
+          "dueAt": "2026-11-12T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-2",
+          "createdBy": "李娜",
+          "createdAt": null,
+          "legacyMeetingTitle": "服务站走访时间确认",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "57dea5f3-f034-44eb-b073-3094c6bfc3df",
+              "action": "legacy-import",
+              "at": null,
+              "byId": "u-2",
+              "by": "李娜",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-4",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "与服务站确认走访时段和现场联系人",
+                "description": "与服务站确认走访时段和现场联系人",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-12T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-4",
+                "owner": "赵敏"
+              }
+            }
+          ]
+        },
+        {
+          "id": "333f34ec-bbfd-4d18-8eb4-dbd4bb3e3065",
+          "legacyAssignmentId": "a-demo-12",
+          "projectId": "p-1",
+          "number": "历史-a-demo-12",
+          "title": "复核北侧入口路线并补充无障碍观察记录",
+          "description": "复核北侧入口路线并补充无障碍观察记录",
+          "acceptance": "",
+          "ownerId": "u-3",
+          "owner": "刘洋",
+          "priority": "P1",
+          "due": "2026-11-08",
+          "dueAt": "2026-11-08T15:59:00.000Z",
+          "status": "待处理",
+          "version": 1,
+          "createdById": "u-2",
+          "createdBy": "李娜",
+          "createdAt": null,
+          "legacyMeetingTitle": "走访记录小结",
+          "needsCompletion": true,
+          "submissions": [],
+          "history": [
+            {
+              "id": "71a6cc78-9a58-478f-8600-919e99f0d9b2",
+              "action": "legacy-import",
+              "at": null,
+              "byId": "u-2",
+              "by": "李娜",
+              "reason": "由历史会议分工迁入主任务",
+              "before": "",
+              "after": "待处理",
+              "beforeOwnerId": null,
+              "afterOwnerId": "u-3",
+              "beforeValues": null,
+              "afterValues": {
+                "title": "复核北侧入口路线并补充无障碍观察记录",
+                "description": "复核北侧入口路线并补充无障碍观察记录",
+                "acceptance": "",
+                "priority": "P1",
+                "dueAt": "2026-11-08T15:59:00.000Z",
+                "status": "待处理",
+                "ownerId": "u-3",
+                "owner": "刘洋"
+              }
+            }
+          ]
+        }
+      ],
+      "personalSubtasks": [],
+      "personalSubtaskHistory": [],
+      "logDrafts": [],
+      "taskSequences": {
+        "2026-12-06": 2
+      }
     },
     {
       "project": {
@@ -1883,7 +2988,8 @@
         "demo": true,
         "startDate": "2026-08-01",
         "endDate": "2026-10-01",
-        "archivedAt": "2026-10-15T08:00:00.000Z"
+        "archivedAt": "2026-10-15T08:00:00.000Z",
+        "leaderId": "u-1"
       },
       "people": [
         {
@@ -1906,7 +3012,12 @@
         }
       ],
       "invites": [],
-      "files": []
+      "files": [],
+      "tasks": [],
+      "personalSubtasks": [],
+      "personalSubtaskHistory": [],
+      "logDrafts": [],
+      "taskSequences": {}
     },
     {
       "project": {
@@ -1916,7 +3027,8 @@
         "status": "进行中",
         "startDate": "2026-11-03",
         "endDate": "2026-11-15",
-        "archivedAt": null
+        "archivedAt": null,
+        "leaderId": "u-4"
       },
       "people": [
         {
@@ -1948,7 +3060,12 @@
           "status": "有效"
         }
       ],
-      "files": []
+      "files": [],
+      "tasks": [],
+      "personalSubtasks": [],
+      "personalSubtaskHistory": [],
+      "logDrafts": [],
+      "taskSequences": {}
     },
     {
       "project": {
@@ -1958,7 +3075,8 @@
         "status": "进行中",
         "startDate": "2026-11-03",
         "endDate": "2026-11-22",
-        "archivedAt": null
+        "archivedAt": null,
+        "leaderId": "u-1"
       },
       "people": [
         {
@@ -1998,19 +3116,584 @@
           "status": "已失效"
         }
       ],
-      "files": []
+      "files": [],
+      "tasks": [],
+      "personalSubtasks": [],
+      "personalSubtaskHistory": [],
+      "logDrafts": [],
+      "taskSequences": {}
     }
   ],
   "sessions": [
     {
-      "hash": "51374d4efcec181c8828973f04af48db399d90852ec16ec6fe08453e401e2a28",
+      "hash": "14b7f8f05f1d6a1a33af40bcfb9434a650d049b2b054e9a2c9bade8d9573d1ba",
       "userId": "u-1",
-      "expiresAt": 1793869386285
+      "expiresAt": 1796624329038
     }
   ],
   "todos": [],
   "notifications": [],
   "personalTags": [],
   "meetingTags": [],
-  "meetingReminderPrefs": []
+  "meetingReminderPrefs": [],
+  "personalLogFolders": [],
+  "personalLogFolderLinks": [],
+  "operationReceipts": [
+    {
+      "operationId": "9a60a554-1da0-4d7d-971f-90c7e436e265",
+      "actorId": "u-1",
+      "scope": "p-1",
+      "role": "组长",
+      "method": "POST",
+      "route": "/api/tasks",
+      "fingerprint": "2252c8929997baf15e9387276295c5da6e953680c7a36a540ff51318581559ed",
+      "createdAt": "2026-12-06T06:20:53.307Z",
+      "status": 201,
+      "value": {
+        "id": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+        "number": "20261206-001",
+        "projectId": "p-1",
+        "title": "111111",
+        "description": "1111111",
+        "descriptionHtml": "1111111<p></p>",
+        "acceptance": "1111111",
+        "ownerId": "u-1",
+        "owner": "张伟",
+        "priority": "P1",
+        "due": "2026-12-20",
+        "dueAt": "2026-12-20T06:20:00.000Z",
+        "status": "待处理",
+        "version": 1,
+        "createdById": "u-1",
+        "createdBy": "张伟",
+        "createdAt": "2026-12-06T06:20:53.335Z",
+        "startedAt": null,
+        "submissions": [],
+        "history": [
+          {
+            "id": "3065f28f-72e4-4155-a648-f1e7b86a9cf7",
+            "action": "create",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:20:53.335Z",
+            "reason": "组长创建并分配主任务",
+            "before": "",
+            "after": "待处理",
+            "beforeOwnerId": null,
+            "afterOwnerId": "u-1",
+            "beforeValues": null,
+            "afterValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "676e2f93-6b84-47ce-890c-f742ff687b2f",
+      "actorId": "u-1",
+      "scope": "p-1",
+      "role": "组长",
+      "method": "POST",
+      "route": "/api/tasks/action",
+      "fingerprint": "3af64d1caeb41b49eba9737670089378ed56b4533b922e61edc3c7c2de52481e",
+      "createdAt": "2026-12-06T06:23:18.727Z",
+      "status": 200,
+      "value": {
+        "id": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+        "number": "20261206-001",
+        "projectId": "p-1",
+        "title": "111111",
+        "description": "1111111",
+        "descriptionHtml": "1111111<p></p>",
+        "acceptance": "1111111",
+        "ownerId": "u-1",
+        "owner": "张伟",
+        "priority": "P1",
+        "due": "2026-12-20",
+        "dueAt": "2026-12-20T06:20:00.000Z",
+        "status": "进行中",
+        "version": 2,
+        "createdById": "u-1",
+        "createdBy": "张伟",
+        "createdAt": "2026-12-06T06:20:53.335Z",
+        "startedAt": "2026-12-06T06:23:18.727Z",
+        "submissions": [],
+        "history": [
+          {
+            "id": "9fa1e867-efe9-4c59-b01b-1ad1e1c7e024",
+            "action": "start",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:23:18.727Z",
+            "reason": "负责人开始执行",
+            "before": "待处理",
+            "after": "进行中",
+            "beforeOwnerId": "u-1",
+            "afterOwnerId": "u-1",
+            "beforeValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            },
+            "afterValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "进行中",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          },
+          {
+            "id": "3065f28f-72e4-4155-a648-f1e7b86a9cf7",
+            "action": "create",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:20:53.335Z",
+            "reason": "组长创建并分配主任务",
+            "before": "",
+            "after": "待处理",
+            "beforeOwnerId": null,
+            "afterOwnerId": "u-1",
+            "beforeValues": null,
+            "afterValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          }
+        ],
+        "updatedAt": "2026-12-06T06:23:18.727Z"
+      }
+    },
+    {
+      "operationId": "4d0e9f0d-4f16-4046-b648-f3e6254800d4",
+      "actorId": "u-1",
+      "scope": "p-1",
+      "role": "组长",
+      "method": "POST",
+      "route": "/api/tasks",
+      "fingerprint": "4f45ea6e868ac9f2dc701029ba88a5a9e48ba15c07ea7ab34ee61fe151e10397",
+      "createdAt": "2026-12-06T06:48:07.653Z",
+      "status": 201,
+      "value": {
+        "id": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+        "number": "20261206-002",
+        "projectId": "p-1",
+        "title": "2222",
+        "description": "222222",
+        "descriptionHtml": "222222<p></p>",
+        "acceptance": "222222",
+        "ownerId": "u-1",
+        "owner": "张伟",
+        "priority": "P1",
+        "due": "2027-01-03",
+        "dueAt": "2027-01-03T10:48:00.000Z",
+        "status": "待处理",
+        "version": 1,
+        "createdById": "u-1",
+        "createdBy": "张伟",
+        "createdAt": "2026-12-06T06:48:07.677Z",
+        "startedAt": null,
+        "submissions": [],
+        "history": [
+          {
+            "id": "4dded3bc-036d-4c4d-9135-a75975fe2861",
+            "action": "create",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:48:07.677Z",
+            "reason": "组长创建并分配主任务",
+            "before": "",
+            "after": "待处理",
+            "beforeOwnerId": null,
+            "afterOwnerId": "u-1",
+            "beforeValues": null,
+            "afterValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "operationId": "53dbc355-4e53-4a4b-92de-7ce09e173d50",
+      "actorId": "u-1",
+      "scope": "p-1",
+      "role": "组长",
+      "method": "POST",
+      "route": "/api/tasks/action",
+      "fingerprint": "09be058bd0ba3afe8eb000d0c4cc3e94a87bb1edabab562b3a06d4242c4b1657",
+      "createdAt": "2026-12-06T06:48:12.306Z",
+      "status": 200,
+      "value": {
+        "id": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+        "number": "20261206-002",
+        "projectId": "p-1",
+        "title": "2222",
+        "description": "222222",
+        "descriptionHtml": "222222<p></p>",
+        "acceptance": "222222",
+        "ownerId": "u-1",
+        "owner": "张伟",
+        "priority": "P1",
+        "due": "2027-01-03",
+        "dueAt": "2027-01-03T10:48:00.000Z",
+        "status": "进行中",
+        "version": 2,
+        "createdById": "u-1",
+        "createdBy": "张伟",
+        "createdAt": "2026-12-06T06:48:07.677Z",
+        "startedAt": "2026-12-06T06:48:12.306Z",
+        "submissions": [],
+        "history": [
+          {
+            "id": "cb4183cd-8414-4995-902e-4003e76d52bd",
+            "action": "start",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:48:12.306Z",
+            "reason": "负责人开始执行",
+            "before": "待处理",
+            "after": "进行中",
+            "beforeOwnerId": "u-1",
+            "afterOwnerId": "u-1",
+            "beforeValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            },
+            "afterValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "进行中",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          },
+          {
+            "id": "4dded3bc-036d-4c4d-9135-a75975fe2861",
+            "action": "create",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:48:07.677Z",
+            "reason": "组长创建并分配主任务",
+            "before": "",
+            "after": "待处理",
+            "beforeOwnerId": null,
+            "afterOwnerId": "u-1",
+            "beforeValues": null,
+            "afterValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          }
+        ],
+        "updatedAt": "2026-12-06T06:48:12.306Z"
+      }
+    },
+    {
+      "operationId": "b6223b57-2440-46d2-bc83-476e401cd34b",
+      "actorId": "u-1",
+      "scope": "p-1",
+      "role": "组长",
+      "method": "POST",
+      "route": "/api/tasks/action",
+      "fingerprint": "b8712297d6d4ee4fc2ab3b2df3b438ea96f2f83bc440240cb0d1a40f477b800c",
+      "createdAt": "2026-12-06T06:59:40.837Z",
+      "status": 200,
+      "value": {
+        "id": "f700cf32-4ab4-4fc9-a640-5575db79bf0a",
+        "number": "20261206-002",
+        "projectId": "p-1",
+        "title": "2222",
+        "description": "222222",
+        "descriptionHtml": "222222<p></p>",
+        "acceptance": "222222",
+        "ownerId": "u-1",
+        "owner": "张伟",
+        "priority": "P1",
+        "due": "2027-01-03",
+        "dueAt": "2027-01-03T10:48:00.000Z",
+        "status": "已取消",
+        "version": 3,
+        "createdById": "u-1",
+        "createdBy": "张伟",
+        "createdAt": "2026-12-06T06:48:07.677Z",
+        "startedAt": "2026-12-06T06:48:12.306Z",
+        "submissions": [],
+        "history": [
+          {
+            "id": "c99c29b4-8a72-4b2d-ba5f-092e96468099",
+            "action": "cancel",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:59:40.837Z",
+            "reason": "11111",
+            "before": "进行中",
+            "after": "已取消",
+            "beforeOwnerId": "u-1",
+            "afterOwnerId": "u-1",
+            "beforeValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "进行中",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            },
+            "afterValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "已取消",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          },
+          {
+            "id": "cb4183cd-8414-4995-902e-4003e76d52bd",
+            "action": "start",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:48:12.306Z",
+            "reason": "负责人开始执行",
+            "before": "待处理",
+            "after": "进行中",
+            "beforeOwnerId": "u-1",
+            "afterOwnerId": "u-1",
+            "beforeValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            },
+            "afterValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "进行中",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          },
+          {
+            "id": "4dded3bc-036d-4c4d-9135-a75975fe2861",
+            "action": "create",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:48:07.677Z",
+            "reason": "组长创建并分配主任务",
+            "before": "",
+            "after": "待处理",
+            "beforeOwnerId": null,
+            "afterOwnerId": "u-1",
+            "beforeValues": null,
+            "afterValues": {
+              "title": "2222",
+              "description": "222222",
+              "descriptionHtml": "222222<p></p>",
+              "acceptance": "222222",
+              "priority": "P1",
+              "dueAt": "2027-01-03T10:48:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          }
+        ],
+        "updatedAt": "2026-12-06T06:59:40.837Z"
+      }
+    },
+    {
+      "operationId": "7d7129c5-0517-4256-8307-372e3e09f828",
+      "actorId": "u-1",
+      "scope": "p-1",
+      "role": "组长",
+      "method": "POST",
+      "route": "/api/tasks/action",
+      "fingerprint": "4d71f67b6d3a8ff50990fad055c42256e2827bcc92af921713495c97529f6e2e",
+      "createdAt": "2026-12-06T06:59:49.151Z",
+      "status": 200,
+      "value": {
+        "id": "27d27cfb-0971-44f8-bc27-04d70208cba0",
+        "number": "20261206-001",
+        "projectId": "p-1",
+        "title": "111111",
+        "description": "1111111",
+        "descriptionHtml": "1111111<p></p>",
+        "acceptance": "1111111",
+        "ownerId": "u-1",
+        "owner": "张伟",
+        "priority": "P1",
+        "due": "2026-12-20",
+        "dueAt": "2026-12-20T06:20:00.000Z",
+        "status": "已取消",
+        "version": 3,
+        "createdById": "u-1",
+        "createdBy": "张伟",
+        "createdAt": "2026-12-06T06:20:53.335Z",
+        "startedAt": "2026-12-06T06:23:18.727Z",
+        "submissions": [],
+        "history": [
+          {
+            "id": "ca44d64b-9d19-4cbf-8cff-073dd9bcc7fd",
+            "action": "cancel",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:59:49.152Z",
+            "reason": "11111",
+            "before": "进行中",
+            "after": "已取消",
+            "beforeOwnerId": "u-1",
+            "afterOwnerId": "u-1",
+            "beforeValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "进行中",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            },
+            "afterValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "已取消",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          },
+          {
+            "id": "9fa1e867-efe9-4c59-b01b-1ad1e1c7e024",
+            "action": "start",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:23:18.727Z",
+            "reason": "负责人开始执行",
+            "before": "待处理",
+            "after": "进行中",
+            "beforeOwnerId": "u-1",
+            "afterOwnerId": "u-1",
+            "beforeValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            },
+            "afterValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "进行中",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          },
+          {
+            "id": "3065f28f-72e4-4155-a648-f1e7b86a9cf7",
+            "action": "create",
+            "byId": "u-1",
+            "by": "张伟",
+            "at": "2026-12-06T06:20:53.335Z",
+            "reason": "组长创建并分配主任务",
+            "before": "",
+            "after": "待处理",
+            "beforeOwnerId": null,
+            "afterOwnerId": "u-1",
+            "beforeValues": null,
+            "afterValues": {
+              "title": "111111",
+              "description": "1111111",
+              "descriptionHtml": "1111111<p></p>",
+              "acceptance": "1111111",
+              "priority": "P1",
+              "dueAt": "2026-12-20T06:20:00.000Z",
+              "status": "待处理",
+              "ownerId": "u-1",
+              "owner": "张伟"
+            }
+          }
+        ],
+        "updatedAt": "2026-12-06T06:59:49.152Z"
+      }
+    }
+  ]
 }

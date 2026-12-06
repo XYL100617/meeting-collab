@@ -2083,3 +2083,25 @@ button.journal-drafts-empty:disabled{cursor:default}
 .task-scope-switch{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .task-scope-switch>span{color:#72819a;font-size:16px;margin-right:4px}
 .task-workspace-page .task-filters select:disabled{color:#72819a;background:#f2f4f8;cursor:default}
+
+/* Journal: keep all logs without a main task collapsed until explicitly opened. */
+.journal-unlinked{margin-top:18px;border:1px solid #e5eaf3;border-radius:13px;background:#fafbfe;overflow:hidden}
+.journal-unlinked>summary,.journal-independent-log>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 16px;cursor:pointer;color:#44536e;list-style-position:inside}
+.journal-unlinked>summary{background:#f5f7fb;font-weight:650}
+.journal-unlinked>summary span,.journal-independent-log>summary span{color:#8793a8;font-size:13px;font-weight:400;flex-shrink:0}
+.journal-unlinked-content{padding:10px 12px}
+.journal-assignment-group,.journal-independent-log{margin:8px 0;border:1px solid #e5eaf3;border-radius:10px;background:#fff;overflow:hidden}
+.journal-assignment-group>summary{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;color:#405575;background:#fbfcfe}
+.journal-assignment-group>summary b,.journal-independent-log>summary b{font-size:14px;font-weight:650}
+.journal-assignment-group>summary span{color:#8793a8;font-size:13px}
+.journal-assignment-group>.log-card,.journal-independent-log>.log-card{margin:10px;box-shadow:none}
+.journal-independent-log>summary{align-items:flex-start;background:#fff}
+.journal-independent-log>summary b{line-height:1.6;color:#52627e}
+.journal-independent-log[open]>.log-card{margin-top:0}
+
+
+/* Task submission: explicit file and folder upload controls */
+.task-artifact-upload-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:8px}
+.task-artifact-upload-options>div{min-width:0}
+.task-artifact-upload-options input[type=file]{display:block;width:100%;margin-top:6px}
+@media(max-width:640px){.task-artifact-upload-options{grid-template-columns:1fr}}

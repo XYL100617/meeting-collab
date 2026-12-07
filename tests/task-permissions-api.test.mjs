@@ -69,6 +69,102 @@ test('backup restores an attachment at the configured 20 MiB upload limit byte-f
  }
 });
 const taskData=(ownerId='u2')=>({title:'Implement feature',description:'Deliver result',acceptance:'Working result',ownerId,priority:'P1',dueAt:due()});
+test('only project leaders may invite new members',async()=>{
+ for(const [project,leader,member] of [['p1','u1','u3'],['p2','u3','u1']]){
+  assert.equal((await api('/api/invites','POST',{createdBy:leader},member,project)).status,403);
+  const created=await api('/api/invites','POST',{},leader,project);assert.ok([200,201].includes(created.status));assert.ok(created.data.code);
+  assert.equal((await api('/api/state','GET',null,member,project)).data.invites.some(invite=>invite.code),false,'members cannot obtain invitation codes');
+  assert.equal((await api('/api/invites/rotate','POST',{},member,project)).status,403);
+  assert.equal((await api('/api/invites/revoke','POST',{id:created.data.id},member,project)).status,403);
+  assert.equal((await api('/api/state','GET',null,leader,project)).data.invites.find(invite=>invite.id===created.data.id).status,'有效','denied requests preserve the leader invitation');
+  assert.equal((await api('/api/invites/revoke','POST',{id:created.data.id},leader,project)).status,200);
+ }
+});
+test('task lists are limited to own tasks for members and project-wide for leaders',async()=>{
+ const tasks=[];
+ for(const ownerId of ['u1','u2','u3']){const created=await api('/api/tasks','POST',taskData(ownerId));assert.equal(created.status,201);tasks.push(created.data)}
+ const leaderState=(await api('/api/state')).data;assert.ok(tasks.every(task=>leaderState.tasks.some(item=>item.id===task.id)));
+ const workerState=(await api('/api/state','GET',null,'u2')).data;assert.ok(workerState.tasks.some(task=>task.id===tasks[1].id));assert.ok(workerState.tasks.every(task=>task.ownerId==='u2'),'members must not receive another owner’s task data');
+ const forcedScope=(await api('/api/state?scope=all&ownerId=u3','GET',null,'u2')).data;assert.ok(forcedScope.tasks.every(task=>task.ownerId==='u2'));
+ const peerState=(await api('/api/state','GET',null,'u3')).data;assert.ok(peerState.tasks.every(task=>task.ownerId==='u3'));
+ for(const user of ['u2','u3'])assert.equal((await api('/api/tasks','POST',taskData(user),user)).status,403,'only leaders may create tasks');
+ const otherProject=[];for(const ownerId of ['u2','u3']){const created=await api('/api/tasks','POST',taskData(ownerId),'u3','p2');assert.equal(created.status,201);otherProject.push(created.data)}
+ assert.ok(otherProject.every(task=>(peerState.tasks||[]).every(item=>item.id!==task.id)));
+ const sameAccountAsLeader=(await api('/api/state','GET',null,'u3','p2')).data;assert.ok(otherProject.every(task=>sameAccountAsLeader.tasks.some(item=>item.id===task.id)),'project roles must remain independent');
+ const sameAccountAsMember=(await api('/api/state','GET',null,'u2','p2')).data;assert.ok(sameAccountAsMember.tasks.every(task=>task.ownerId==='u2'));
+ for(const task of tasks)assert.equal((await api('/api/tasks/action','POST',{id:task.id,version:1,action:'cancel',reason:'Permission regression cleanup'})).status,200);
+ for(const task of otherProject)assert.equal((await api('/api/tasks/action','POST',{id:task.id,version:1,action:'cancel',reason:'Permission regression cleanup'},'u3','p2')).status,200);
+});
+test('project leader may withdraw another member pending submission without broadening log access',async()=>{
+ for(const [project,leader,peer] of [['p1','u1','u3'],['p2','u3','u1']]){
+  const created=await api('/api/tasks','POST',taskData('u2'),leader,project);assert.equal(created.status,201);const id=created.data.id;
+  const logBody={title:'Leader follow-up',logType:'任务日志',text:'Pending acceptance follow-up',textHtml:'<p>Pending acceptance follow-up</p>',date:today(),taskIds:[id]};
+  assert.equal((await api('/api/logs','POST',logBody,leader,project)).status,400,'other member active tasks remain owner-only');
+  assert.equal((await api('/api/tasks/action','POST',{id,version:1,action:'start'},leader,project)).status,403);
+  assert.equal((await api('/api/tasks/action','POST',{id,version:1,action:'start'},'u2',project)).status,200);
+  assert.equal((await api('/api/tasks/action','POST',{id,version:2,action:'submit',note:'Owner deliverable'},'u2',project)).status,200);
+  assert.equal((await api('/api/tasks/action','POST',{id,version:3,action:'withdraw',reason:'Peer attempt'},peer,project)).status,403);
+  assert.equal((await api('/api/logs','POST',logBody,peer,project)).status,400);
+  assert.equal((await api('/api/logs/drafts','PUT',logBody,peer,project)).status,403);
+  assert.equal((await api('/api/logs/drafts','PUT',logBody,leader,project)).status,403,'leader cannot write another member task log');
+  assert.equal((await api('/api/logs','POST',logBody,leader,project)).status,400,'existing log responsibility remains unchanged');
+  assert.equal((await api('/api/tasks/action','POST',{id,version:3,action:'withdraw'},leader,project)).status,409,'withdrawal reason remains required');
+  const withdrawn=await api('/api/tasks/action','POST',{id,version:3,action:'withdraw',reason:'Leader requested a revision'},leader,project);assert.equal(withdrawn.status,200);assert.equal(withdrawn.data.status,'进行中');
+  assert.equal(withdrawn.data.submissions[0].byId,'u2');assert.equal(withdrawn.data.submissions[0].withdrawnById,leader);assert.equal(withdrawn.data.history[0].byId,leader);
+  assert.equal((await api('/api/tasks/action','POST',{id,version:3,action:'withdraw',reason:'Repeat'},leader,project)).status,409);
+  assert.equal((await api('/api/logs','POST',logBody,leader,project)).status,400,'leader exception ends when task leaves pending acceptance');
+  assert.equal((await api('/api/tasks/action','POST',{id,version:4,action:'submit',note:'Revised deliverable'},'u2',project)).status,200);
+  assert.equal((await api('/api/tasks/action','POST',{id,version:5,action:'cancel',reason:'Leader cancellation'},'u2',project)).status,403);
+  assert.equal((await api('/api/tasks/action','POST',{id,version:5,action:'cancel',reason:'Leader cancellation'},leader,project)).status,200);
+ }
+});
+test('published logs and linked content are leader-wide and member-private across project roles',async()=>{
+ const logs=[];
+ for(const user of ['u1','u2','u3']){const created=await api('/api/logs','POST',{title:'Private '+user,logType:'项目日常日志',text:'LOG_PRIVATE_'+user,date:today()},user);assert.equal(created.status,201);logs.push(created.data)}
+ const ownerLog=logs[2],imageResponse=await uploadEditorImage('u3','p1');assert.equal(imageResponse.status,201);const image=imageResponse.data;
+ const updated=await api('/api/logs','PATCH',{id:ownerLog.id,version:1,title:ownerLog.title,logType:'项目日常日志',textHtml:'<p>LOG_PRIVATE_u3</p><img src="'+image.url+'">',date:today()},'u3');assert.equal(updated.status,200);
+ const form=new FormData();form.append('file',new Blob(['LOG_ATTACHMENT_u3'],{type:'text/plain'}),'private-log.txt');form.append('logId',ownerLog.id);
+ const upload=await fetch(base+'/api/files',{method:'POST',headers:{cookie:cookies.u3,'X-Project-Id':'p1'},body:form});assert.equal(upload.status,201);const file=await upload.json();
+ assert.equal((await api('/api/focus-marks','POST',{scope:'team',targetType:'log',targetId:ownerLog.id,stars:3,note:'LOG_PRIVATE_TEAM_MARK'})).status,200);
+ const leader=(await api('/api/state')).data;assert.ok(logs.every(log=>leader.logs.some(item=>item.id===log.id)));
+ for(const user of ['u2','u3']){const state=(await api('/api/state','GET',null,user)).data;assert.ok(state.logs.some(log=>log.authorId===user));assert.ok(state.logs.every(log=>log.authorId===user));}
+ const member=(await api('/api/state?scope=all&authorId=u3','GET',null,'u2')).data;assert.ok(!JSON.stringify(member).includes('LOG_PRIVATE_u3'));assert.ok(!member.files.some(item=>item.id===file.id||item.id===image.id));assert.ok(!member.focusMarks.some(mark=>mark.targetId===ownerLog.id));
+ const event=(await api('/api/project-events?limit=100')).data.items.find(item=>item.logId===ownerLog.id||item.source?.type==='log'&&item.source.id===ownerLog.id);assert.ok(event);
+ assert.equal((await api('/api/project-events/source?id='+event.id,'GET',null,'u2')).status,404);assert.equal((await api('/api/project-events/source?id='+event.id)).status,200);
+ assert.ok(!JSON.stringify((await api('/api/project-events?limit=100','GET',null,'u2')).data).includes('LOG_PRIVATE_u3'));
+ assert.ok(!JSON.stringify((await api('/api/personal-history?personId=u3','GET',null,'u2')).data).includes('LOG_PRIVATE_u3'));
+ assert.ok(JSON.stringify((await api('/api/personal-history?personId=u3')).data).includes('LOG_PRIVATE_u3'));
+ assert.ok(!(await api('/api/focus-marks','GET',null,'u2')).data.some(mark=>mark.targetId===ownerLog.id));assert.equal((await api('/api/focus-marks','POST',{scope:'personal',targetType:'log',targetId:ownerLog.id,stars:3},'u2')).status,404);
+ for(const route of ['/api/files/download?id='+file.id,'/api/editor-images?id='+image.id]){for(const user of ['u1','u3']){const response=await fetch(base+route,{headers:{cookie:cookies[user],'X-Project-Id':'p1'}});assert.equal(response.status,200);assert.ok(response.headers.get('cache-control').includes('no-store'),'日志内容不在浏览器跨账号缓存');}assert.equal((await fetch(base+route,{headers:{cookie:cookies.u2,'X-Project-Id':'p1'}})).status,404)}
+ assert.equal((await api('/api/files/analyze','POST',{fileId:file.id},'u2')).status,404);
+ const otherProject=[];for(const user of ['u1','u2']){const log=await api('/api/logs','POST',{title:'Other role '+user,logType:'项目日常日志',text:'SECOND_PROJECT_LOG_'+user,date:today()},user,'p2');assert.equal(log.status,201);otherProject.push(log.data)}
+ const p2Leader=(await api('/api/state','GET',null,'u3','p2')).data;assert.ok(otherProject.every(log=>p2Leader.logs.some(item=>item.id===log.id)));assert.ok((await api('/api/state','GET',null,'u1','p2')).data.logs.every(log=>log.authorId==='u1'));
+ const task=(await api('/api/tasks','POST',taskData('u3'))).data;assert.equal((await api('/api/tasks/action','POST',{id:task.id,version:1,action:'start'},'u3')).status,200);
+ const taskLog=(await api('/api/logs','POST',{title:'Private historical task log',logType:'任务日志',text:'LOG_SNAPSHOT_PRIVATE_u3',date:today(),taskIds:[task.id]},'u3')).data;
+ assert.equal((await api('/api/tasks/action','POST',{id:task.id,version:2,action:'submit',note:'Deliverable',logIds:[taskLog.id]},'u3')).status,200);assert.equal((await api('/api/tasks/action','POST',{id:task.id,version:3,action:'withdraw',reason:'Change responsibility'})).status,200);
+ assert.equal((await api('/api/tasks/action','POST',{id:task.id,version:4,action:'reassign',ownerId:'u2',reason:'New owner'})).status,200);
+ const started=await api('/api/tasks/action','POST',{id:task.id,version:5,action:'start'},'u2');assert.equal(started.status,200);assert.ok(!JSON.stringify(started.data).includes('LOG_SNAPSHOT_PRIVATE_u3'));
+ assert.ok(!JSON.stringify((await api('/api/state','GET',null,'u2')).data).includes('LOG_SNAPSHOT_PRIVATE_u3'));assert.ok(JSON.stringify((await api('/api/state')).data).includes('LOG_SNAPSHOT_PRIVATE_u3'));
+ assert.equal((await api('/api/tasks/action','POST',{id:task.id,version:6,action:'cancel',reason:'Privacy regression cleanup'})).status,200);
+});
+test('task acceptance allows optional logs and attachments while requiring a note',async()=>{
+ for(const mode of ['omitted','empty','attachment']){
+  const created=await api('/api/tasks','POST',taskData());assert.equal(created.status,201);const id=created.data.id;
+  assert.equal((await api('/api/tasks/action','POST',{id,version:1,action:'start'},'u2')).status,200);
+  let attachment;
+  if(mode==='attachment'){
+   const form=new FormData();form.append('file',new Blob(['Completed deliverable'],{type:'text/plain'}),'deliverable.txt');form.append('taskId',id);form.append('taskArtifact','yes');
+   const uploaded=await fetch(base+'/api/files',{method:'POST',headers:{cookie:cookies.u2,'X-Project-Id':'p1'},body:form});assert.equal(uploaded.status,201);attachment=await uploaded.json();
+  }
+  const body={id,version:2,action:'submit',note:'Ready for acceptance',...(mode==='omitted'?{}:{logIds:[]})};
+  assert.equal((await api('/api/tasks/action','POST',{...body,note:'   '},'u2')).status,400,'submission note remains required');
+  assert.equal((await api('/api/tasks/action','POST',{...body,logIds:['not-a-published-task-log']},'u2')).status,400,'selected logs must belong to the task');
+  const submitted=await api('/api/tasks/action','POST',body,'u2');assert.equal(submitted.status,200,JSON.stringify(submitted));assert.equal(submitted.data.status,'待验收');
+  const submission=submitted.data.submissions[0];assert.equal(submission.note,body.note);assert.deepEqual(submission.logVersions,[]);
+  if(attachment)assert.equal(submission.artifacts[0].fileId,attachment.id);else assert.deepEqual(submission.artifacts,[]);
+  const completed=await api('/api/tasks/action','POST',{id,version:submitted.data.version,action:'accept',reason:'Verified result'});assert.equal(completed.status,200);assert.equal(completed.data.status,'已完成');
+ }
+});
 test('task permissions, private subtasks, logs, submissions and archive',async()=>{
  assert.equal((await api('/api/tasks','POST',taskData(),'u2')).status,403);
  assert.equal((await api('/api/tasks','POST',{...taskData(),acceptance:''})).status,400);
@@ -92,7 +188,7 @@ test('task permissions, private subtasks, logs, submissions and archive',async()
  assert.equal((await api('/api/subtasks','PATCH',{id:sub.data.id,action:'status',status:'已完成'},'u2')).status,200);assert.equal((await api('/api/state','GET',null,'u2')).data.tasks.find(t=>t.id===id).status,'待处理');
  assert.equal((await api('/api/subtasks','PATCH',{id:sub.data.id,action:'status',status:'待处理'},'u2')).status,200);
  const started=await api('/api/tasks/action','POST',{id,version:1,action:'start'},'u2');assert.equal(started.status,200);assert.equal(started.data.status,'进行中');assert.ok(started.data.startedAt);
- assert.equal((await api('/api/tasks/action','POST',{id,version:2,action:'submit',note:'Done',artifacts:['https://example.com/result'],logIds:[]},'u2')).status,400);
+ assert.equal((await api('/api/tasks/action','POST',{id,version:2,action:'submit',note:'Done',artifacts:['https://example.com/result'],logIds:['unrelated-log']},'u2')).status,400);
  const log=await api('/api/logs','POST',{title:'Progress',logType:'任务日志',text:'Implemented',date:today(),taskIds:[id]},'u2');assert.equal(log.status,201);assert.ok(log.data.publishedAt);assert.equal(log.data.updatedAt,log.data.publishedAt);assert.deepEqual(log.data.taskIds,[id]);
  assert.equal((await api('/api/state','GET',null,'u2')).data.tasks.find(t=>t.id===id).status,'进行中');
  const exportResponse=await fetch(base+`/api/export?kind=log&id=${log.data.id}&format=docx`,{headers:{cookie:cookies.u2,'X-Project-Id':'p1'}});
@@ -203,7 +299,7 @@ test('reassignment preserves private data, and todos keep independent status',as
  const reassignedAgain=await api('/api/tasks/action','POST',{id:task.id,version:4,action:'reassign',ownerId:'u1',reason:'Assign to new owner again'},'u3','p2');assert.equal(reassignedAgain.status,200);assert.equal((await api('/api/state','GET',null,'u1','p2')).data.personalSubtasks.length,0);
  assert.equal((await api('/api/members/remove','POST',{memberId:'u1'},'u3','p2')).status,409);
  const started=await api('/api/tasks/action','POST',{id:task.id,version:5,action:'start'},'u1','p2');assert.equal(started.status,200);
- const submitted=await api('/api/tasks/action','POST',{id:task.id,version:6,action:'submit',note:'Using the published task evidence',artifacts:['https://example.com/reassignment'],logIds:[formerOwnerLog.data.id]},'u1','p2');assert.equal(submitted.status,200);assert.equal(submitted.data.submissions[0].logVersions[0].authorId,'u2');
+ const submitted=await api('/api/tasks/action','POST',{id:task.id,version:6,action:'submit',note:'Using the published task evidence',artifacts:['https://example.com/reassignment'],logIds:[formerOwnerLog.data.id]},'u1','p2');assert.equal(submitted.status,200);assert.deepEqual(submitted.data.submissions[0].logVersions,[],'组员不能查看其他作者的历史日志快照');assert.equal((await api('/api/state','GET',null,'u3','p2')).data.tasks.find(item=>item.id===task.id).submissions[0].logVersions[0].authorId,'u2','组长保留完整历史验收记录');
 });
 test('autosaved log drafts are private, editable, publishable and deletable',async()=>{
  const draftBody={title:'',logType:'任务日志',text:'正在编写的内容',textHtml:'<p>正在编写的内容</p>',date:today(),taskIds:[]};
@@ -212,7 +308,7 @@ test('autosaved log drafts are private, editable, publishable and deletable',asy
  const peerBeforePublish=(await api('/api/state','GET',null,'u1','p2')).data;assert.equal(peerBeforePublish.logDrafts.some(d=>d.id===created.data.id),false);assert.equal(peerBeforePublish.logs.some(l=>l.id===created.data.id),false);
  assert.equal((await api('/api/logs/drafts','PUT',{...draftBody,id:created.data.id,title:'Other user edit'},'u3','p2')).status,404);
  const updated=await api('/api/logs/drafts','PUT',{...draftBody,id:created.data.id,title:'Finished title',logType:'项目日常日志',text:'完成内容'},'u2','p2');assert.equal(updated.status,200);assert.equal(updated.data.id,created.data.id);assert.equal((await api('/api/state','GET',null,'u2','p2')).data.logDrafts.filter(d=>d.id===created.data.id).length,1);
- const published=await api('/api/logs','POST',{draftId:created.data.id,title:'Finished title',logType:'项目日常日志',text:'完成内容',date:today(),taskIds:[]},'u2','p2');assert.equal(published.status,201);assert.equal(published.data.id,created.data.id);assert.equal((await api('/api/state','GET',null,'u2','p2')).data.logDrafts.some(d=>d.id===created.data.id),false);assert.ok((await api('/api/state','GET',null,'u1','p2')).data.logs.some(l=>l.id===created.data.id),'已发布日志对项目其他成员可见');const exportResponse=await fetch(`${base}/api/export?kind=log&id=${encodeURIComponent(published.data.id)}&format=docx`,{headers:{cookie:cookies.u1,'X-Project-Id':'p2'}});assert.equal(exportResponse.status,403,'他人可查看已发布日志，但不能导出作者日志');const leaderExport=await fetch(`${base}/api/export?kind=log&id=${encodeURIComponent(published.data.id)}&format=docx`,{headers:{cookie:cookies.u3,'X-Project-Id':'p2'}});assert.equal(leaderExport.status,403,'项目组长也不能导出其他作者的工作日志');
+ const published=await api('/api/logs','POST',{draftId:created.data.id,title:'Finished title',logType:'项目日常日志',text:'完成内容',date:today(),taskIds:[]},'u2','p2');assert.equal(published.status,201);assert.equal(published.data.id,created.data.id);assert.equal((await api('/api/state','GET',null,'u2','p2')).data.logDrafts.some(d=>d.id===created.data.id),false);assert.equal((await api('/api/state','GET',null,'u1','p2')).data.logs.some(l=>l.id===created.data.id),false,'已发布日志不向其他组员公开');assert.ok((await api('/api/state','GET',null,'u3','p2')).data.logs.some(l=>l.id===created.data.id),'组长可以查看已发布日志');const exportResponse=await fetch(`${base}/api/export?kind=log&id=${encodeURIComponent(published.data.id)}&format=docx`,{headers:{cookie:cookies.u1,'X-Project-Id':'p2'}});assert.equal(exportResponse.status,403,'其他组员不能查看或导出作者日志');const leaderExport=await fetch(`${base}/api/export?kind=log&id=${encodeURIComponent(published.data.id)}&format=docx`,{headers:{cookie:cookies.u3,'X-Project-Id':'p2'}});assert.equal(leaderExport.status,403,'项目组长也不能导出其他作者的工作日志');
  const disposable=await api('/api/logs/drafts','PUT',{...draftBody,title:'Delete me'},'u2','p2');assert.equal(disposable.status,200);
  assert.equal((await api('/api/logs/drafts','DELETE',{id:disposable.data.id},'u3','p2')).status,404);
  assert.equal((await api('/api/logs/drafts','DELETE',{id:disposable.data.id},'u2','p2')).status,200);
@@ -222,7 +318,7 @@ test('uncommitted rich-text draft images stay private and cannot use generic fil
  const uploaded=await uploadEditorImage();assert.equal(uploaded.status,201);const imageId=uploaded.data.id;
  const peerBeforeSave=(await api('/api/state','GET',null,'u1','p2')).data;assert.equal(peerBeforeSave.files.some(f=>f.id===imageId),false,'未保存的正文图片元数据不能进入其他成员状态');
  const genericPeer=await fetch(base+`/api/files/download?id=${imageId}&projectId=p2`,{headers:{cookie:cookies.u1}});assert.equal(genericPeer.status,404,'正文图片不能绕过专用权限检查走通用下载');
- const privateImage=await fetch(base+`/api/editor-images?id=${imageId}&projectId=p2`,{headers:{cookie:cookies.u1}});assert.equal(privateImage.status,403,'未保存图片内容仅上传者可读');
+ const privateImage=await fetch(base+`/api/editor-images?id=${imageId}&projectId=p2`,{headers:{cookie:cookies.u1}});assert.equal(privateImage.status,404,'未保存图片对其他成员隐藏');
  const ownImage=await fetch(base+`/api/editor-images?id=${imageId}&projectId=p2`,{headers:{cookie:cookies.u2}});assert.equal(ownImage.status,200,'编辑者可以继续查看自己的待保存图片');
  const backupResponse=await fetch(base+'/api/backup',{headers:{cookie:cookies.u3,'X-Project-Id':'p2'}});assert.equal(backupResponse.status,200,'组长仍可备份项目');const backupScan=spawnSync('python',['-c','import io,json,sys,zipfile;z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read()));m=json.loads(z.read("manifest.json"));print(any(x.get("id")==sys.argv[1] for x in m["files"]) or any(n.endswith(sys.argv[1]+".png") for n in z.namelist()))',imageId],{input:Buffer.from(await backupResponse.arrayBuffer()),encoding:'utf8'});assert.equal(backupScan.status,0,backupScan.stderr);assert.equal(backupScan.stdout.trim(),'False','项目备份不得包含未保存草稿图片的清单或文件内容');
  const draft=await api('/api/logs/drafts','PUT',{title:'Private image draft',logType:'项目日常日志',text:'Draft with private image',textHtml:`<p>Draft with private image<img src="/api/editor-images?id=${imageId}&projectId=p2"></p>`,date:today(),taskIds:[]},'u2','p2');assert.equal(draft.status,200);

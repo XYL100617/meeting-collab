@@ -14,7 +14,7 @@ test('待办隐藏 id 字段不会遮蔽保存分支使用的表单 id',async()=
     FormData:class{entries(){return Object.entries(fields)}},
     request:async(route,method,data)=>{calls.push({route,method,data});return {...data,status:'未完成'}},
     refreshToday:async()=>{},closeModal:()=>{},render:()=>{},toast:message=>messages.push(message),
-    todos:[{id:'todo-1'}],currentView:'today',currentTodoDate:'2026-11-08',
+    todos:[{id:'todo-1'}],currentView:'work',currentTodoDate:'2026-11-08',
   };
   vm.createContext(context);vm.runInContext(source,context);await context.submitModal();
   assert.equal(calls.length,1,'保存按钮应提交一次待办更新，而不是直接关闭弹窗');
@@ -22,6 +22,7 @@ test('待办隐藏 id 字段不会遮蔽保存分支使用的表单 id',async()=
   assert.equal(calls[0].method,'PATCH');
   assert.equal(calls[0].data.start,'07:00');
   assert.ok(messages.includes('待办已更新'));
+  assert.equal(context.currentView,'work','保存待办后应留在左侧工作分工栏目');
 });
 
 test('保存个人星级后，延迟返回的旧轮询不会覆盖已保存设置',async()=>{
@@ -39,7 +40,7 @@ test('保存个人星级后，延迟返回的旧轮询不会覆盖已保存设�
     request:async(route,method,data)=>savedItem={...oldItem,...data},
     fetch:async url=>({ok:true,json:async()=>url.startsWith('/api/todos')?(++todoReads===1?oldResponse:[savedItem]):[]}),
     closeModal(){},render(){},toast(){},updateNotificationCount(){},validDay:()=>true,AbortSignal,
-    currentProjectId:'p-1',todayMeetingScope:'project',todayScheduleUrl:date=>'/api/today-schedule?date='+date,currentUser:{id:'u-1'},currentTodoDate:'2026-11-08',currentView:'today',todayRefreshVersion:0,
+    currentProjectId:'p-1',todayMeetingScope:'project',todayScheduleUrl:date=>'/api/today-schedule?date='+date,currentUser:{id:'u-1'},currentTodoDate:'2026-11-08',currentView:'work',selectedMeeting:null,todayRefreshVersion:0,
     todos:[oldItem],dailyMeetings:[],notifications:[],
   };
   vm.createContext(context);vm.runInContext(submit+'\n'+refresh,context);

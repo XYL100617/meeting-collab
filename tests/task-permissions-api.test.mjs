@@ -266,6 +266,23 @@ test('unreferenced log withdrawal makes a private draft',async()=>{
  assert.equal((await api('/api/logs/publish','POST',{id:log.data.id},'u3','p2')).status,404);
  assert.equal((await api('/api/logs/publish','POST',{id:log.data.id},'u2','p2')).status,200);
 });
+test('group members retain shared task and published log visibility; leaders cannot withdraw an owner submission',async()=>{
+ const owned=await api('/api/tasks','POST',taskData('u2'),'u3','p2');assert.equal(owned.status,201,JSON.stringify(owned));
+ const peer=await api('/api/tasks','POST',taskData('u1'),'u3','p2');assert.equal(peer.status,201);
+ const memberState=(await api('/api/state','GET',null,'u2','p2')).data;
+ assert.ok(memberState.tasks.some(task=>task.id===owned.data.id));assert.ok(memberState.tasks.some(task=>task.id===peer.data.id),'组员可以查看项目内全部主任务');
+ const sharedLog=await api('/api/logs','POST',{title:'Shared daily log',logType:'项目日常日志',text:'Published to project members',date:today()},'u1','p2');assert.equal(sharedLog.status,201);
+ assert.ok((await api('/api/state','GET',null,'u2','p2')).data.logs.some(log=>log.id===sharedLog.data.id),'组员可以查看其他成员已发布日志');
+ assert.equal((await api('/api/tasks/action','POST',{id:owned.data.id,version:1,action:'start'},'u2','p2')).status,200);
+ const taskLog=await api('/api/logs','POST',{title:'Owner task log',logType:'任务日志',text:'Ready for review',date:today(),taskIds:[owned.data.id]},'u2','p2');assert.equal(taskLog.status,201);
+ const submitted=await api('/api/tasks/action','POST',{id:owned.data.id,version:2,action:'submit',note:'Deliverable ready',artifacts:['https://example.com/result'],logIds:[taskLog.data.id]},'u2','p2');assert.equal(submitted.status,200);
+ assert.equal((await api('/api/tasks/action','POST',{id:owned.data.id,version:3,action:'withdraw',reason:'Leader attempt'},'u3','p2')).status,403,'组长不能代替负责人撤回提交');
+ assert.equal((await api('/api/state','GET',null,'u2','p2')).data.tasks.find(task=>task.id===owned.data.id).status,'待验收','被拒绝的撤回应保持状态');
+ const withdrawn=await api('/api/tasks/action','POST',{id:owned.data.id,version:3,action:'withdraw',reason:'Owner needs to revise'},'u2','p2');assert.equal(withdrawn.status,200);assert.equal(withdrawn.data.status,'进行中');
+ assert.equal((await api('/api/tasks/action','POST',{id:owned.data.id,version:4,action:'cancel',reason:'Permission regression cleanup'},'u3','p2')).status,200);
+ assert.equal((await api('/api/tasks/action','POST',{id:peer.data.id,version:1,action:'cancel',reason:'Permission regression cleanup'},'u3','p2')).status,200);
+});
+
 test('removed project member loses access to their private subtasks',async()=>{
  const task=(await api('/api/tasks','POST',taskData('u2'),'u3','p2')).data,sub=(await api('/api/subtasks','POST',{taskId:task.id,title:'Private after removal'},'u2','p2')).data;
  assert.equal((await api('/api/members/remove','POST',{memberId:'u2'},'u3','p2')).status,409,'member with an unfinished owned task cannot be removed');

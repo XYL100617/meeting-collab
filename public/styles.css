@@ -2102,3 +2102,8 @@ button.journal-drafts-empty:disabled{cursor:default}
 .task-artifact-upload-options>div{min-width:0}
 .task-artifact-upload-options input[type=file]{display:block;width:100%;margin-top:6px}
 @media(max-width:640px){.task-artifact-upload-options{grid-template-columns:1fr}}
+.people-label .side-members-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1;min-width:0;padding:0;text-align:left;font:inherit;letter-spacing:inherit;color:inherit}
+.side-members-chevron{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+.side-members-toggle[aria-expanded=true] .side-members-chevron{transform:rotate(180deg)}
+.side-members-toggle:focus-visible{outline:2px solid var(--green);outline-offset:4px;border-radius:3px}
+.people-list[hidden]{display:none}

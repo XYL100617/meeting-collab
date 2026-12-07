@@ -50,3 +50,12 @@ test('保存个人星级后，延迟返回的旧轮询不会覆盖已保存设�
   assert.equal(context.todos[0].stars,3,'旧轮询不应把已保存的个人星级改回 0');
   assert.equal(context.todos[0].importanceNote,'已保存的新备注');
 });
+
+
+test('私人子任务不显示在完整或紧凑的今日安排中',()=>{
+  const app=fs.readFileSync(path.join(__dirname,'../public/app.js'),'utf8');
+  const compact=app.slice(app.indexOf('function compactTodayAgenda(){'),app.indexOf('function todayAgenda(){'));
+  const full=app.slice(app.indexOf('function todayAgenda(){'),app.indexOf('function render(){'));
+  assert.doesNotMatch(compact,/personalSubtasks|compact-private-subtasks|今日私人子任务/);
+  assert.doesNotMatch(full,/privateSubtasks|personal-subtasks-today|私人子任务/);
+});

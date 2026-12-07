@@ -47,8 +47,8 @@
         <button class="nav-item" data-view="journal"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l4 4v13H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14.5 3.5v5h5M8 13h8M8 16.5h8"/></svg></span>工作日志</button>
         <button class="nav-item" data-view="personal"><span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M17 8h4M19 6v4"/></svg></span>个人时间线回顾</button>
       </nav>
-      <div class="side-label people-label">项目成员 <button id="invite-mini" data-action="invite-mini" title="邀请成员">＋</button></div>
-      <div class="people-list" id="side-people"></div>
+      <div class="side-label people-label"><button type="button" class="side-members-toggle" id="side-members-toggle" data-action="toggle-side-members" aria-expanded="false" aria-controls="side-people"><span>项目成员</span><svg class="side-members-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></button><button type="button" id="invite-mini" data-action="invite-mini" title="邀请成员" aria-label="邀请成员" hidden>＋</button></div>
+      <div class="people-list" id="side-people" hidden></div>
       <div class="sidebar-bottom"><div class="profile"><div class="avatar avatar-lavender">同</div><div><b>当前用户</b><span>项目成员</span></div><button class="more-button" aria-label="退出登录">登录后显示</button></div></div>
     </aside>
     <main class="main-area">
